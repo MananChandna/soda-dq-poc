@@ -145,6 +145,4 @@ make test
 
 ---
 
-## 📜 License
 
-MIT © YOUR_NAME
