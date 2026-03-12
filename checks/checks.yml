@@ -1,0 +1,79 @@
+# ─────────────────────────────────────────────────────────────────
+#  Soda Core — Data Quality Checks
+#  Dataset : customer_orders (SQLite table loaded from CSV)
+#  Docs    : https://docs.soda.io/soda-cl/soda-cl-overview.html
+# ─────────────────────────────────────────────────────────────────
+
+checks for customer_orders:
+
+  # ── 1. Volume ────────────────────────────────────────────────────
+  - row_count > 100:
+      name: "Table must have more than 100 rows"
+
+  - row_count < 10000:
+      name: "Table should not exceed 10,000 rows (sanity upper-bound)"
+
+  # ── 2. Completeness ──────────────────────────────────────────────
+  - missing_count(order_id) = 0:
+      name: "order_id must never be null"
+
+  - missing_count(customer_id) = 0:
+      name: "customer_id must never be null"
+
+  - missing_percent(unit_price) < 10:
+      name: "unit_price nulls must be below 10%"
+
+  - missing_percent(order_date) < 5:
+      name: "order_date nulls must be below 5%"
+
+  - missing_percent(order_status) < 5:
+      name: "order_status nulls must be below 5%"
+
+  # ── 3. Uniqueness ────────────────────────────────────────────────
+  - duplicate_count(order_id) = 0:
+      name: "order_id must be unique (no duplicates)"
+
+  # ── 4. Validity — allowed values ─────────────────────────────────
+  - invalid_count(order_status) = 0:
+      name: "order_status must be a known value"
+      valid values:
+        - pending
+        - shipped
+        - delivered
+        - cancelled
+
+  - invalid_count(region) = 0:
+      name: "region must be North / South / East / West"
+      valid values:
+        - North
+        - South
+        - East
+        - West
+
+  # ── 5. Range checks ──────────────────────────────────────────────
+  - min(quantity) >= 1:
+      name: "quantity must be at least 1"
+
+  - max(quantity) <= 500:
+      name: "quantity must not exceed 500"
+
+  - min(unit_price) >= 0:
+      name: "unit_price must be non-negative"
+
+  - max(unit_price) <= 5000:
+      name: "unit_price must not exceed $5,000"
+
+  - min(discount_pct) >= 0:
+      name: "discount_pct must be >= 0"
+
+  - max(discount_pct) <= 1:
+      name: "discount_pct must be <= 1 (i.e. ≤ 100%)"
+
+  # ── 6. Format / pattern check ────────────────────────────────────
+  - invalid_count(email) = 0:
+      name: "email must match a valid email pattern"
+      valid format: email
+
+  # ── 7. Freshness ─────────────────────────────────────────────────
+  - freshness(order_date) < 95d:
+      name: "Most recent order_date must be within 95 days"

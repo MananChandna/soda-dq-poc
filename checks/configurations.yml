@@ -1,0 +1,10 @@
+# This file is kept for reference / manual soda CLI usage.
+# run_checks.py injects the config programmatically.
+#
+# To use with the soda CLI directly:
+#   soda scan -d sqlite_poc -c checks/configuration.yml checks/checks.yml
+
+data_sources:
+  sqlite_poc:
+    type: sqlite
+    database: /tmp/soda_poc.db

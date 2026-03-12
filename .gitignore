@@ -1,0 +1,54 @@
+# ── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# ── Virtual environment ──────────────────────────────────────────
+venv/
+.venv/
+env/
+.env
+
+# ── Soda ─────────────────────────────────────────────────────────
+.soda/
+soda_logs/
+*.soda
+
+# ── Reports (optional: commit HTML but not JSON, or vice-versa) ──
+reports/*.json
+# reports/*.html   # uncomment to also ignore HTML
+
+# ── SQLite temp files ────────────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+/tmp/*.db
+
+# ── Data (keep sample CSV, ignore large files) ───────────────────
+# data/*.csv       # comment this out — we DO want to commit sample data
+
+# ── IDE / OS ─────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ── Testing / coverage ───────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ── Secrets (never commit) ───────────────────────────────────────
+.env
+*.env
+secrets.yml
+soda_cloud_credentials.yml

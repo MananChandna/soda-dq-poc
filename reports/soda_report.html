@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Soda DQ Report</title>
+  <style>
+    body  { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+             background:#f8fafc; margin:0; padding:2rem; color:#1e293b; }
+    h1    { font-size:1.6rem; margin-bottom:.25rem; }
+    .meta { color:#64748b; font-size:.9rem; margin-bottom:2rem; }
+    .kpis { display:flex; gap:1rem; margin-bottom:2rem; flex-wrap:wrap; }
+    .kpi  { background:#fff; border-radius:12px; padding:1rem 1.5rem;
+             box-shadow:0 1px 4px rgba(0,0,0,.08); flex:1; min-width:130px; }
+    .kpi .val { font-size:2rem; font-weight:700; }
+    .kpi .lbl { font-size:.8rem; color:#64748b; text-transform:uppercase; }
+    table { width:100%; border-collapse:collapse; background:#fff;
+             border-radius:12px; overflow:hidden;
+             box-shadow:0 1px 4px rgba(0,0,0,.08); }
+    th    { background:#f1f5f9; text-align:left; padding:.75rem 1rem;
+             font-size:.8rem; text-transform:uppercase; color:#475569; }
+    td    { padding:.7rem 1rem; border-top:1px solid #f1f5f9; font-size:.9rem; }
+    tr:hover td { background:#f8fafc; }
+  </style>
+</head>
+<body>
+  <h1>🧪 Soda Data Quality Report</h1>
+  <p class="meta">Generated: 2026-03-12T09:26:12.593668Z  |  Scan: soda-dq-poc</p>
+  <div class="kpis">
+    <div class="kpi"><div class="val">18</div><div class="lbl">Total Checks</div></div>
+    <div class="kpi"><div class="val" style="color:#22c55e">10</div><div class="lbl">Passed</div></div>
+    <div class="kpi"><div class="val" style="color:#ef4444">7</div><div class="lbl">Failed</div></div>
+    <div class="kpi"><div class="val" style="color:#f59e0b">1</div><div class="lbl">Warned</div></div>
+    <div class="kpi"><div class="val">55.6%</div><div class="lbl">DQ Score</div></div>
+  </div>
+  <table>
+    <thead><tr><th>Check Name</th><th>Outcome</th></tr></thead>
+    <tbody>
+        <tr>
+          <td>Table must have more than 100 rows</td>
+          <td><span style="background:#22c55e;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>Table should not exceed 10,000 rows (sanity upper-bound)</td>
+          <td><span style="background:#22c55e;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>order_id must never be null</td>
+          <td><span style="background:#22c55e;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>order_id must be unique (no duplicates)</td>
+          <td><span style="background:#ef4444;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">FAIL</span></td>
+        </tr>
+        <tr>
+          <td>customer_id must never be null</td>
+          <td><span style="background:#22c55e;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>unit_price nulls must be below 10%</td>
+          <td><span style="background:#22c55e;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>unit_price must be non-negative</td>
+          <td><span style="background:#22c55e;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>unit_price must not exceed $5,000</td>
+          <td><span style="background:#22c55e;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>order_date nulls must be below 5%</td>
+          <td><span style="background:#22c55e;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>Most recent order_date must be within 95 days</td>
+          <td><span style="background:#f59e0b;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">NONE</span></td>
+        </tr>
+        <tr>
+          <td>order_status nulls must be below 5%</td>
+          <td><span style="background:#ef4444;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">FAIL</span></td>
+        </tr>
+        <tr>
+          <td>order_status must be a known value</td>
+          <td><span style="background:#ef4444;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">FAIL</span></td>
+        </tr>
+        <tr>
+          <td>region must be North / South / East / West</td>
+          <td><span style="background:#22c55e;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>quantity must be at least 1</td>
+          <td><span style="background:#ef4444;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">FAIL</span></td>
+        </tr>
+        <tr>
+          <td>quantity must not exceed 500</td>
+          <td><span style="background:#ef4444;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">FAIL</span></td>
+        </tr>
+        <tr>
+          <td>discount_pct must be >= 0</td>
+          <td><span style="background:#22c55e;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">PASS</span></td>
+        </tr>
+        <tr>
+          <td>discount_pct must be <= 1 (i.e. ≤ 100%)</td>
+          <td><span style="background:#ef4444;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">FAIL</span></td>
+        </tr>
+        <tr>
+          <td>email must match a valid email pattern</td>
+          <td><span style="background:#ef4444;color:#fff;padding:2px 10px;
+               border-radius:12px;font-size:0.82em;font-weight:700;">FAIL</span></td>
+        </tr></tbody>
+  </table>
+</body>
+</html>
